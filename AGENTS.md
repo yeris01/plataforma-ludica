@@ -44,3 +44,4 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 ## Lecciones aprendidas
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
+- Antes de ejecutar Git o iniciar la aplicación, confirma que estás en la raíz del clon correcto; una carpeta extraída o un servidor antiguo puede causar errores de Git o respuestas 404.

@@ -1,11 +1,9 @@
 """Modelos de datos persistentes de la aplicación."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 
-from sqlalchemy import JSON, CheckConstraint, Column, DateTime, UniqueConstraint
+from sqlalchemy import JSON, CheckConstraint, Column
 from sqlmodel import Field, SQLModel
-
-from app.servicios.fechas import ahora_colombia
 
 
 class Clase(SQLModel, table=True):
@@ -49,28 +47,6 @@ class Intento(SQLModel, table=True):
     aciertos: int
     total: int
     duracion_segundos: int
-    # La fecha se guarda en hora de Colombia, sin zona horaria.
-    fecha: datetime = Field(
-        default_factory=ahora_colombia,
-        sa_column=Column(DateTime, nullable=False),
-    )
+    fecha: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-
-class Docente(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    usuario: str = Field(unique=True, index=True)
-    hash_contrasena: str
-
-
-class FalloPareja(SQLModel, table=True):
-    """Fallos acumulados por un niño en una pareja (pregunta) de Memoria de parejas."""
-
-    __table_args__ = (UniqueConstraint("nino_id", "pregunta_id", name="uq_fallo_nino_pregunta"),)
-
-    id: int | None = Field(default=None, primary_key=True)
-    nino_id: int = Field(foreign_key="nino.id")
-    pregunta_id: int = Field(foreign_key="pregunta.id")
-    fallos: int = Field(default=0)
-
-
-__all__ = ["Actividad", "Clase", "Docente", "FalloPareja", "Intento", "Nino", "Pregunta"]
+__all__ = ["Actividad", "Clase", "Intento", "Nino", "Pregunta"]

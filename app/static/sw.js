@@ -1,6 +1,6 @@
 // Service worker: primero la red y, si no hay conexión, la copia guardada.
 
-const CACHE = "plataforma-ludica-v4";
+const CACHE = "plataforma-ludica-v1";
 const ARCHIVOS_BASE = [
   "/",
   "/static/estilos.css",
@@ -25,10 +25,7 @@ self.addEventListener("activate", (evento) => {
 
 self.addEventListener("fetch", (evento) => {
   const peticion = evento.request;
-  const url = new URL(peticion.url);
-  if (peticion.method !== "GET" || url.origin !== self.location.origin) return;
-  // Sesiones, datos del juego y reporte del docente nunca se guardan en la copia local.
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/docente")) return;
+  if (peticion.method !== "GET" || new URL(peticion.url).origin !== self.location.origin) return;
 
   evento.respondWith(
     fetch(peticion)

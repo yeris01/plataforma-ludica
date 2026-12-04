@@ -1,43 +1,10 @@
-/* Plataforma lúdica: libro ilustrado del bosque.
-   Morado y rosa para la lectura; rosa y lila distinguen las dos cartas de cada pareja. */
-
-@font-face {
-  font-family: "Fredoka"; font-weight: 300 700; font-display: swap;
-  src: url("/static/fuentes/fredoka-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
-}
-@font-face {
-  font-family: "Fredoka"; font-weight: 300 700; font-display: swap;
-  src: url("/static/fuentes/fredoka-latin-ext-wght-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF;
-}
-@font-face {
-  font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
-  src: url("/static/fuentes/nunito-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
-}
-@font-face {
-  font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
-  src: url("/static/fuentes/nunito-latin-ext-wght-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF;
-}
-
 :root {
-  --selva: #3b1766;
-  --hoja: #d63f9c;
-  --hoja-clara: #fadcee;
-  --sol: #ff8fcf;
-  --sol-clara: #ffe3f3;
-  --cielo: #cdb8f5;
-  --cielo-clara: #ece3fc;
-  --mora: #a3153f;
-  --papel: #fbf6fe;
-  --tinta: #2a1740;
-  --tinta-suave: #6a5580;
-  --linea: #e0d3ee;
-  --radio: 20px;
-  --titulo: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
-  --cuerpo: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --morado: #6c3ce1;
+  --amarillo: #ffc93c;
+  --turquesa: #2ec4b6;
+  --coral: #ff6b6b;
+  --fondo: #fff8e7;
+  --texto: #2b2140;
 }
 
 * { box-sizing: border-box; }
@@ -45,183 +12,77 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--cuerpo);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  color: var(--tinta);
-  background: var(--papel);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
 }
 
-h1, h2, legend { font-family: var(--titulo); font-weight: 600; line-height: 1.15; }
-h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.6rem); color: var(--selva); letter-spacing: -0.01em; }
-h2 { margin: 0 0 8px; font-size: 1.5rem; color: var(--selva); }
-a { color: var(--selva); }
-:focus-visible { outline: 4px solid var(--hoja); outline-offset: 3px; border-radius: 8px; }
-
-/* Barra de marca */
-.marca {
-  display: flex; align-items: center; gap: 10px; padding: 12px 20px;
-  background: var(--selva); color: #fff; font-family: var(--titulo); font-weight: 600; font-size: 1.1rem;
+.contenedor {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+  text-align: center;
 }
-.marca a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.marca-hoja { width: 28px; height: 28px; }
 
-.contenedor { max-width: 560px; margin: 0 auto; padding: 32px 20px 56px; text-align: center; }
-.contenedor-ancho { max-width: 920px; }
-.encabezado { margin-bottom: 28px; }
-.subtitulo { margin: 10px 0 0; color: var(--tinta-suave); font-size: 1.125rem; }
-
-/* Inicio: la fila de animales es lo memorable de la entrada */
-.animales { display: flex; justify-content: center; margin: 0 0 22px; }
-.animales img {
-  width: clamp(52px, 14vw, 72px); height: auto; margin-inline: -6px;
-  border-radius: 50%; border: 4px solid var(--papel); background: #fff;
+.logo {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+  color: var(--amarillo);
+  background: var(--morado);
+  border-radius: 28px;
+  animation: rebote 2.4s ease-in-out infinite;
 }
-.animales img:nth-child(odd) { transform: translateY(8px); }
 
-/* Botones */
-.boton {
-  display: block; padding: 14px 22px; font: inherit; font-family: var(--titulo); font-weight: 500;
-  font-size: 1.125rem; text-align: center; text-decoration: none; color: var(--selva);
-  background: #fff; border: 3px solid var(--selva); border-radius: 999px; cursor: pointer;
-  box-shadow: 0 4px 0 var(--selva); transition: transform 0.08s, box-shadow 0.08s;
+@keyframes rebote {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-8px) rotate(-6deg); }
 }
-.boton:hover { background: var(--hoja-clara); }
-.boton:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--selva); }
-.boton-principal { color: var(--selva); background: var(--sol); }
-.boton-principal:hover { background: #ffd35c; }
-.boton-instalar { width: 100%; margin-top: 12px; }
-.enlaces { margin-top: 28px; display: grid; gap: 16px; }
 
-/* Superficies */
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--morado);
+}
+
+.subtitulo { margin: 8px 0 24px; color: #6b5f80; }
+
 .tarjeta {
-  padding: 20px; background: #fff; border: 2px solid var(--linea); border-radius: var(--radio);
-  text-align: left;
+  padding: 20px;
+  background: #fff;
+  border: 3px solid var(--turquesa);
+  border-radius: 20px;
+  box-shadow: 0 6px 0 var(--turquesa);
 }
-.datos { margin: 0; display: grid; gap: 10px; }
+
+.datos { margin: 0; display: grid; gap: 12px; text-align: left; }
 .datos div { display: flex; justify-content: space-between; gap: 12px; }
-.datos dt { font-weight: 800; color: var(--selva); }
+.datos dt { font-weight: 700; color: var(--morado); }
 .datos dd { margin: 0; text-align: right; }
 
-/* Formularios */
-.formulario { display: grid; gap: 14px; text-align: left; }
-.formulario label { font-weight: 800; color: var(--selva); }
-input[type="text"], input[type="password"], input[type="search"] {
-  width: 100%; padding: 13px 16px; font: inherit; color: var(--tinta); background: #fff;
-  border: 3px solid var(--linea); border-radius: 16px;
-}
-input[type="text"]:focus, input[type="password"]:focus, input[type="search"]:focus {
-  border-color: var(--hoja); outline: 4px solid var(--hoja-clara);
-}
-#codigo {
-  text-transform: uppercase; letter-spacing: 0.35em; text-align: center;
-  font-family: var(--titulo); font-size: 1.7rem; padding-left: calc(16px + 0.35em);
-}
-fieldset { min-width: 0; margin: 0 0 18px; }
-fieldset.tarjeta { padding: 16px 20px 20px; }
-legend { padding: 0 8px; font-size: 1.2rem; color: var(--selva); }
-.opcion { display: flex; align-items: center; gap: 12px; padding: 10px 4px; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
-.opcion input { width: 24px; height: 24px; accent-color: var(--hoja); }
-.avatares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.avatar { position: relative; display: grid; place-items: center; padding: 8px; border: 4px solid transparent; border-radius: 22px; cursor: pointer; }
-.avatar input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.avatar img { width: 100%; max-width: 92px; height: auto; transition: transform 0.15s; }
-.avatar:hover img { transform: scale(1.06); }
-.avatar:has(input:checked) { border-color: var(--selva); background: var(--sol-clara); }
-.avatar:has(input:focus-visible) { outline: 4px solid var(--hoja); outline-offset: 2px; }
-.avatar-grande { width: 112px; height: 112px; margin: 0 auto 14px; display: block; border-radius: 50%; border: 5px solid var(--sol); background: #fff; }
+.enlaces { margin-top: 28px; display: grid; gap: 12px; }
 
-.aviso {
-  margin: 0 0 18px; padding: 12px 16px; text-align: left; font-weight: 700; color: #7a1030;
-  background: #fde4ea; border: 2px solid var(--mora); border-radius: 16px;
+.boton {
+  display: block;
+  padding: 14px 20px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--texto);
+  background: #fff;
+  border: 3px solid var(--texto);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.1s;
 }
-.aviso-suave { color: var(--selva); background: var(--sol-clara); border-color: var(--sol); }
 
-/* Lista de actividades */
-.lista-actividades { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 16px; }
-.lista-actividades .boton { text-align: left; padding-left: 24px; }
+.boton:active { transform: scale(0.97); }
+.boton-principal { color: #fff; background: var(--morado); border-color: var(--morado); }
+.boton-instalar { width: 100%; margin-top: 12px; background: var(--amarillo); border-color: var(--amarillo); }
 
-/* Lectura y juego */
-.lectura {
-  margin: 18px 0 8px; padding: 14px 20px; text-align: left; background: var(--cielo-clara);
-  border-left: 8px solid var(--cielo); border-radius: 6px 20px 20px 6px; font-size: 1.1rem; line-height: 1.7;
-}
-.lectura summary { font-family: var(--titulo); font-weight: 600; font-size: 1.15rem; color: var(--selva); cursor: pointer; }
-.lectura p { margin: 10px 0 4px; max-width: 62ch; }
-.estado { min-height: 1.6em; margin: 14px 0 0; font-family: var(--titulo); font-weight: 500; font-size: 1.2rem; color: var(--selva); }
-
-/* Cartas: dos caras reales que giran. La pregunta es rosada y la respuesta, lila. */
-.tablero {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 28px;
-  perspective: 900px;
-}
-@media (min-width: 560px) { .tablero { grid-template-columns: repeat(4, 1fr); } }
-@media (min-width: 820px) { .tablero { grid-template-columns: repeat(5, 1fr); } }
-
-.carta {
-  position: relative; min-height: 128px; padding: 0; font: inherit; color: var(--tinta);
-  background: none; border: 0; cursor: pointer; transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(.3,.7,.2,1);
-}
-.carta:active:not(:disabled) { scale: 0.97; }
-.cara {
-  position: absolute; inset: 0; display: grid; place-items: center; padding: 12px;
-  border-radius: 18px; border: 3px solid var(--selva); backface-visibility: hidden;
-  -webkit-backface-visibility: hidden; box-shadow: 0 4px 0 var(--selva);
-}
-.dorso {
-  background-color: var(--hoja);
-  background-image:
-    radial-gradient(circle at 50% 50%, var(--hoja-clara) 0 7px, transparent 8px),
-    radial-gradient(circle at 0 0, rgba(255,255,255,.22) 0 12px, transparent 13px),
-    radial-gradient(circle at 100% 100%, rgba(255,255,255,.22) 0 12px, transparent 13px);
-  background-size: 34px 34px, 34px 34px, 34px 34px;
-  color: transparent;
-}
-.dorso::after {
-  content: "?"; position: absolute; display: grid; place-items: center; width: 52px; height: 52px;
-  font-family: var(--titulo); font-weight: 600; font-size: 1.9rem; color: var(--selva);
-  background: var(--sol); border: 3px solid var(--selva); border-radius: 50%;
-}
-.frente {
-  transform: rotateY(180deg); font-family: var(--titulo); font-weight: 500; font-size: 1.05rem;
-  line-height: 1.25; text-align: center; overflow-wrap: anywhere;
-}
-.carta-pregunta .frente { background: var(--sol-clara); border-color: #9b2c78; box-shadow: 0 4px 0 #9b2c78; }
-.carta-respuesta .frente { background: var(--cielo-clara); border-color: #5b3aa8; box-shadow: 0 4px 0 #5b3aa8; }
-.carta-visible { transform: rotateY(180deg); }
-.carta-acierto .frente { background: var(--hoja-clara); border-color: var(--hoja); box-shadow: 0 4px 0 var(--hoja); }
-.carta-acierto .frente::after {
-  content: "★"; position: absolute; top: 6px; right: 10px; font-size: 1.1rem; color: var(--hoja);
-}
-.carta:disabled { cursor: default; }
-.carta-fallo { animation: sacudir 0.35s; }
-@keyframes sacudir {
-  0%, 100% { translate: 0; } 25% { translate: -5px; } 75% { translate: 5px; }
-}
-.final { margin: 0 0 24px; text-align: center; background: var(--sol-clara); border-color: var(--sol); }
-.final h2 { font-size: 1.9rem; }
-.final .boton { margin-top: 14px; }
-
-/* Docente: más sobrio, alineado a la izquierda */
-.busqueda { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 20px; text-align: left; }
-.busqueda label { flex-basis: 100%; font-weight: 800; color: var(--selva); }
-.busqueda input { flex: 1; min-width: 160px; }
-.busqueda .boton { padding: 12px 22px; box-shadow: none; }
-.tabla-envoltorio { overflow-x: auto; margin-bottom: 28px; border: 2px solid var(--linea); border-radius: var(--radio); background: #fff; }
-.tabla { width: 100%; border-collapse: collapse; text-align: left; }
-.tabla th, .tabla td { padding: 12px 16px; border-bottom: 1px solid var(--linea); }
-.tabla th { font-family: var(--titulo); font-weight: 600; color: var(--selva); background: var(--hoja-clara); }
-.tabla tbody tr:last-child td { border-bottom: 0; }
-.tabla td:not(:first-child), .tabla th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
-.tabla td img { vertical-align: middle; margin-right: 8px; border-radius: 50%; }
-
-.pie { margin-top: 32px; font-size: 0.95rem; color: var(--tinta-suave); }
-.pie a { color: var(--selva); font-weight: 700; }
 .ayuda { font-size: 0.95rem; }
-
-@media (prefers-reduced-motion: reduce) {
-  .carta { transition: none; }
-  .carta-fallo { animation: none; }
-  .boton, .avatar img { transition: none; }
-}
+.pie { margin-top: 32px; font-size: 0.85rem; color: #6b5f80; }

@@ -48,9 +48,9 @@ Como niño, quiero jugar con la mecánica de Memoria de parejas, para encontrar 
 
 **Criterios de aceptación**
 
-- Dado que inicia el tablero, cuando se muestran sus cartas, entonces el tablero de la actividad contiene una pareja por pregunta (5 parejas, 10 cartas, con el contenido inicial), cada una formada por el enunciado de la pregunta y su respuesta correcta.
+- Dado que inicia el tablero, cuando se muestran sus cartas, entonces contiene 6 parejas (12 cartas), cada una formada por el enunciado de una pregunta y su respuesta correcta.
 - Dado que se intenta descubrir una pareja, cuando se voltea una de sus cartas sin formar la pareja, entonces suma 1 fallo para ese niño; cuando la descubre al primer intento, resta 1 fallo sin bajar de 0.
-- Dado que comienza la siguiente partida, cuando se seleccionan las parejas, entonces el tablero repite hasta 3 parejas con fallos, las de más fallos y, en caso de empate, las que se crearon primero; una pareja sin fallos no se repite.
+- Dado que comienza la siguiente partida, cuando se seleccionan las parejas, entonces usa las 6 con más fallos y, en caso de empate, las toma en el orden en que se crearon.
 
 ### H6. El docente consulta el progreso de cada niño.
 
@@ -70,8 +70,8 @@ Como docente, quiero consultar el progreso de cada niño, para conocer sus resul
 | RF2 | Si la base de datos está vacía, al iniciar se carga una clase de ejemplo, 3 actividades de 5 preguntas cada una y 3 niños ficticios; si no está vacía, no se carga ese contenido inicial. | H2 |
 | RF3 | El niño escribe el código de clase, elige un alias de la lista de niños de esa clase y elige uno de los 6 avatares definidos. El valor del avatar se guarda como `colibri`, `tortuga`, `delfin`, `jaguar`, `buho` o `rana`. | H3 |
 | RF4 | La plataforma indica inmediatamente si las dos cartas reveladas forman una pareja correcta. | H4 |
-| RF5 | Cada pregunta forma una pareja con su respuesta correcta; cada actividad es un tablero con una pareja por pregunta (5 parejas, 10 cartas, con el contenido inicial). | H5 |
-| RF6 | Por niño y pareja, cada carta volteada sin formar pareja suma 1 fallo. Descubrir la pareja al primer intento resta 1 fallo, sin bajar de 0. La siguiente partida de la actividad repite hasta 3 parejas con fallos, las de más fallos primero; los empates se resuelven por orden de creación. Al terminar el tablero se registra el intento: aciertos son las parejas descubiertas al primer intento y total es el número de parejas del tablero. | H5 |
+| RF5 | Cada pregunta forma una pareja con su respuesta correcta; el tablero tiene 6 parejas (12 cartas). | H5 |
+| RF6 | Por niño y pareja, cada carta volteada sin formar pareja suma 1 fallo. Descubrir la pareja al primer intento resta 1 fallo, sin bajar de 0. La siguiente partida usa las 6 parejas con más fallos; los empates se resuelven por orden de creación. | H5 |
 | RF7 | Al terminar una actividad completa se registra un intento con aciertos, total de preguntas, duración en segundos y fecha. El porcentaje de aciertos es aciertos dividido por el total de preguntas y multiplicado por 100. El tiempo de juego suma la duración de los intentos y las actividades completadas se cuentan sin repetir. | H6 |
 
 ## Requisitos no funcionales
@@ -102,5 +102,5 @@ Como docente, quiero consultar el progreso de cada niño, para conocer sus resul
 | Duda | Supuesto |
 | --- | --- |
 | ¿Qué operaciones concretas del docente comprende “gestionar las actividades”? | No disponible: falta consultar `specs/encargo.md` y el supuesto correspondiente en `specs/dudas-encargo.md`. |
-| ¿Cómo se forma un tablero cuando una actividad tiene 5 preguntas? | Resuelta por la aclaración del cliente (taller 9): cada actividad es un tablero de una pareja por pregunta y se repiten hasta 3 parejas con fallos. |
+| ¿Cómo se forma un tablero de 6 parejas cuando una actividad inicial tiene 5 preguntas? | No disponible: falta consultar el supuesto en `specs/dudas-encargo.md`; no se infiere una regla adicional. |
 | ¿Qué otros tipos de actividad del encargo deben excluirse? | No disponible: falta consultar `specs/encargo.md`. |

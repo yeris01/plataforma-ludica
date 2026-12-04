@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}Plataforma lúdica{% endblock %}</title>
-  <meta name="theme-color" content="#3b1766">
+  <meta name="theme-color" content="#6c3ce1">
   <link rel="manifest" href="/static/manifest.json">
   <link rel="icon" type="image/png" href="/static/iconos/icono-192.png">
   <link rel="apple-touch-icon" href="/static/iconos/apple-touch-icon.png">
@@ -13,12 +13,6 @@
   <link rel="stylesheet" href="/static/estilos.css">
 </head>
 <body>
-  <header class="marca">
-    <a href="/">
-      <svg class="marca-hoja" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28C4 14 12 5 28 4c0 16-8 24-21 24" fill="#ff8fcf"/><path d="M5 27C12 19 18 14 24 9" stroke="#3b1766" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-      Plataforma lúdica
-    </a>
-  </header>
   {% block contenido %}{% endblock %}
   <script src="/static/app.js"></script>
 </body>

@@ -1,25 +1,8 @@
 """Carga de contenido inicial para el curso de Lectura."""
 
-import os
-
 from sqlmodel import Session, select
 
 from app.modelos import Actividad, Clase, Nino, Pregunta
-from app.servicios import docentes as servicio_docentes
-
-USUARIO_DOCENTE_INICIAL = "docente"
-
-
-def crear_docente_inicial(sesion: Session) -> None:
-    """Crea el docente inicial con la contraseña de DOCENTE_CONTRASENA, si no hay ningún docente.
-
-    La contraseña solo se lee de la variable de entorno: no está en el código ni se muestra.
-    Si la variable no existe, no se crea ningún docente.
-    """
-    contrasena = os.getenv("DOCENTE_CONTRASENA")
-    if not contrasena or servicio_docentes.hay_docentes(sesion):
-        return
-    servicio_docentes.crear_docente(sesion, USUARIO_DOCENTE_INICIAL, contrasena)
 
 
 def cargar_datos_iniciales(sesion: Session) -> None:

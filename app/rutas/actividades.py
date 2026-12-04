@@ -1,10 +1,13 @@
 """Endpoints para gestionar actividades y sus preguntas."""
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
-from pydantic import BaseModel, Field, field_validator, model_validator
+from typing import Annotated
 
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from pydantic import BaseModel, Field, field_validator, model_validator
+from sqlmodel import Session
+
+from app.db import obtener_sesion
 from app.modelos import Actividad, Pregunta
-from app.rutas.dependencias import SesionDep, docente_actual, docente_de_la_sesion
 from app.servicios import actividades as servicio_actividades
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
@@ -41,7 +44,7 @@ class PreguntaRespuesta(BaseModel):
     id: int
     enunciado: str
     opciones: list[str]
-    respuesta_correcta: str | None = None
+    respuesta_correcta: str
 
 
 class ActividadRespuesta(BaseModel):
@@ -53,7 +56,7 @@ class ActividadRespuesta(BaseModel):
 
 
 def _serializar_actividad(
-    actividad: Actividad, preguntas: list[Pregunta], incluir_respuestas: bool = True
+    actividad: Actividad, preguntas: list[Pregunta]
 ) -> ActividadRespuesta:
     return ActividadRespuesta(
         id=actividad.id,
@@ -65,9 +68,7 @@ def _serializar_actividad(
                 id=pregunta.id,
                 enunciado=pregunta.enunciado,
                 opciones=pregunta.opciones,
-                respuesta_correcta=(
-                    pregunta.respuesta_correcta if incluir_respuestas else None
-                ),
+                respuesta_correcta=pregunta.respuesta_correcta,
             )
             for pregunta in preguntas
         ],
@@ -83,31 +84,22 @@ def _datos_preguntas(
     ]
 
 
-@router.get(
-    "",
-    response_model=list[ActividadRespuesta],
-    response_model_exclude_none=True,
-)
+@router.get("", response_model=list[ActividadRespuesta])
 def listar_actividades(
-    request: Request, sesion: SesionDep
+    sesion: Annotated[Session, Depends(obtener_sesion)],
 ) -> list[ActividadRespuesta]:
     registros = servicio_actividades.listar_actividades(sesion)
-    incluir_respuestas = docente_de_la_sesion(request, sesion) is not None
-    return [
-        _serializar_actividad(actividad, preguntas, incluir_respuestas)
-        for actividad, preguntas in registros
-    ]
+    return [_serializar_actividad(actividad, preguntas) for actividad, preguntas in registros]
 
 
 @router.post(
     "",
     response_model=ActividadRespuesta,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[Depends(docente_actual)],
 )
 def crear_actividad(
     datos: ActividadEntrada,
-    sesion: SesionDep,
+    sesion: Annotated[Session, Depends(obtener_sesion)],
 ) -> ActividadRespuesta:
     actividad = Actividad(
         titulo=datos.titulo,
@@ -120,14 +112,10 @@ def crear_actividad(
     return _serializar_actividad(*registro)
 
 
-@router.get(
-    "/{actividad_id}",
-    response_model=ActividadRespuesta,
-    dependencies=[Depends(docente_actual)],
-)
+@router.get("/{actividad_id}", response_model=ActividadRespuesta)
 def obtener_actividad(
     actividad_id: int,
-    sesion: SesionDep,
+    sesion: Annotated[Session, Depends(obtener_sesion)],
 ) -> ActividadRespuesta:
     registro = servicio_actividades.obtener_actividad(sesion, actividad_id)
     if registro is None:
@@ -138,15 +126,11 @@ def obtener_actividad(
     return _serializar_actividad(*registro)
 
 
-@router.put(
-    "/{actividad_id}",
-    response_model=ActividadRespuesta,
-    dependencies=[Depends(docente_actual)],
-)
+@router.put("/{actividad_id}", response_model=ActividadRespuesta)
 def actualizar_actividad(
     actividad_id: int,
     datos: ActividadEntrada,
-    sesion: SesionDep,
+    sesion: Annotated[Session, Depends(obtener_sesion)],
 ) -> ActividadRespuesta:
     registro = servicio_actividades.actualizar_actividad(
         sesion,
@@ -164,14 +148,10 @@ def actualizar_actividad(
     return _serializar_actividad(*registro)
 
 
-@router.delete(
-    "/{actividad_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-    dependencies=[Depends(docente_actual)],
-)
+@router.delete("/{actividad_id}", status_code=status.HTTP_204_NO_CONTENT)
 def eliminar_actividad(
     actividad_id: int,
-    sesion: SesionDep,
+    sesion: Annotated[Session, Depends(obtener_sesion)],
 ) -> Response:
     if not servicio_actividades.eliminar_actividad(sesion, actividad_id):
         raise HTTPException(

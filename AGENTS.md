@@ -44,12 +44,9 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 ## Lecciones aprendidas
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
- taller-8/actividades
-- Antes de ejecutar Git o iniciar la aplicación, confirma que estás en la raíz del clon correcto; una carpeta extraída o un servidor antiguo puede causar errores de Git o respuestas 404.
 
 - Antes de ejecutar Git o iniciar la aplicación, confirma que estás en la raíz del clon correcto; una carpeta extraída o un servidor antiguo puede causar errores de Git o respuestas 404.
- main
-## Lecciones aprendidas
-
-Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
-- Antes de ejecutar Git o iniciar la aplicación, confirma que estás en la raíz del clon correcto; una carpeta extraída o un servidor antiguo puede causar errores de Git o respuestas 404.
+- Para las fechas de los intentos, usa `sa_column=Column(DateTime)` y `ahora_colombia()` para guardar la hora de Colombia sin zona horaria; mantén consistente ese formato entre el modelo y sus pruebas.
+- Trata `tests/aceptacion/` como el contrato del cliente y no modifiques esas pruebas. Si una prueba preexistente de `tests/` entra en conflicto con el contrato actualizado, documenta el motivo y ajusta únicamente el caso afectado.
+- Declara los parámetros de formularios con `Annotated[str, Form()]` para evitar el aviso B008 de Ruff.
+- Mantén la lógica de Memoria de parejas en `app/servicios/mecanica.py`; las rutas deben delegar las reglas de negocio al servicio.

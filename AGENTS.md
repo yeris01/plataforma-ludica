@@ -53,3 +53,7 @@ Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
 - Antes de ejecutar Git o iniciar la aplicación, confirma que estás en la raíz del clon correcto; una carpeta extraída o un servidor antiguo puede causar errores de Git o respuestas 404.
+- Los campos `datetime` se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia (`ahora_colombia()`), porque SQLModel rechaza fechas sin zona horaria en otras columnas.
+- Las pruebas de `tests/aceptacion` no se modifican; cuando una prueba antigua de `tests/` choca con el contrato nuevo (por ejemplo, fechas con zona horaria), se deja constancia y se ajusta solo ese caso.
+- Los campos de formulario se reciben con `Annotated[str, Form()]` para evitar el aviso B008 de Ruff.
+- El registro de los hooks de la mecánica (`al_registrar_intento`, `progreso`) vive solo en `app/servicios/mecanica.py`; las rutas no contienen la regla.

@@ -3,9 +3,15 @@
 {% block contenido %}
 <main class="contenedor">
   <header class="encabezado">
-    <div class="logo" aria-hidden="true">★</div>
-    <h1>Plataforma lúdica de cursos para niños</h1>
-    <p class="subtitulo">Prototipo en construcción</p>
+    <div class="animales" aria-hidden="true">
+      <img src="/static/avatares/tortuga.svg" alt="">
+      <img src="/static/avatares/colibri.svg" alt="">
+      <img src="/static/avatares/buho.svg" alt="">
+      <img src="/static/avatares/rana.svg" alt="">
+      <img src="/static/avatares/jaguar.svg" alt="">
+    </div>
+    <h1>Lee, voltea y encuentra las parejas</h1>
+    <p class="subtitulo">Cada carta de pregunta tiene su respuesta escondida en el tablero.</p>
   </header>
 
   <section class="tarjeta">
@@ -17,6 +23,8 @@
   </section>
 
   <nav class="enlaces">
+    <a class="boton boton-principal" href="/entrar">Entrar a jugar</a>
+    <a class="boton" href="/docente/ingreso">Ingreso del docente</a>
     <a class="boton boton-principal" href="/docs">Documentación de la API</a>
     <a class="boton" href="/salud">Estado del servicio</a>
   </nav>

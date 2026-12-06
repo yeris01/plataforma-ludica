@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime
 
 import pytest
 from sqlalchemy.exc import IntegrityError
@@ -10,7 +10,8 @@ from app.modelos import Actividad, Clase, Intento, Nino, Pregunta
 def test_entidades_persisten_el_contrato_de_datos(tmp_path):
     engine = create_engine(f"sqlite:///{tmp_path / 'modelo.db'}")
     SQLModel.metadata.create_all(engine)
-    fecha = datetime(2026, 11, 28, 18, 30, tzinfo=timezone.utc)
+    # Desde el taller 9 las fechas se guardan en hora de Colombia, sin zona horaria.
+    fecha = datetime(2026, 11, 28, 13, 30)
 
     with Session(engine) as session:
         clase = Clase(nombre="Lectura", codigo="ABC123")

@@ -12,4 +12,4 @@ MECANICA = "Memoria de parejas"
 # Ejemplo: "https://github.com/yeris01/plataforma-ludica.git"
 URL_PUBLICA = "https://plataforma-ludica-j1ux.onrender.com/"
 
-VERSION = "0.1.0"
+VERSION = "1.0.0"
